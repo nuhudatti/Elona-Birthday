@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Image Portal | Elona</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #0a0c2b;
+            --secondary: #6a11cb;
+            --accent: #ffd700;
+            --pink: #ff3e9d;
+            --purple: #b84dff;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, #0c1e2e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .cosmic-portal {
+            width: 100%;
+            max-width: 1200px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .portal-container {
+            background: rgba(10, 12, 43, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            border: 2px solid rgba(106, 17, 203, 0.3);
+            box-shadow: 0 0 50px rgba(255, 62, 157, 0.3),
+                        0 0 100px rgba(184, 77, 255, 0.2) inset;
+            padding: 40px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .portal-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            transform: rotate(30deg);
+            opacity: 0.3;
+            z-index: -1;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 3rem;
+            background: linear-gradient(to right, var(--pink), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            font-size: 1.2rem;
+            color: #b19cd9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--pink), var(--purple));
+            border-radius: 2px;
+        }
+        
+        .portal-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .image-preview {
+            flex: 1;
+            min-width: 300px;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .preview-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(106, 17, 203, 0.2), rgba(255, 62, 157, 0.2));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            opacity: 1;
+            transition: opacity 0.5s;
+        }
+        
+        .preview-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .preview-overlay i {
+            font-size: 5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        .preview-overlay h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+        
+        .preview-overlay p {
+            font-size: 1.1rem;
+            color: #d0c0f0;
+        }
+        
+        .preview-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+        
+        .upload-section {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .upload-card {
+            background: rgba(20, 15, 60, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(184, 77, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .upload-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .upload-header i {
+            font-size: 2.5rem;
+            color: var(--pink);
+            margin-right: 15px;
+        }
+        
+        .upload-header h3 {
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--pink), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .upload-options {
+            margin-bottom: 30px;
+        }
+        
+        .upload-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(45deg, var(--pink), var(--purple));
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(255, 62, 157, 0.4);
+        }
+        
+        .upload-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 62, 157, 0.6);
+        }
+        
+        .upload-btn i {
+            margin-right: 10px;
+        }
+        
+        .or-divider {
+            text-align: center;
+            position: relative;
+            margin: 25px 0;
+        }
+        
+        .or-divider::before,
+        .or-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--purple), transparent);
+        }
+        
+        .or-divider::before {
+            left: 0;
+        }
+        
+        .or-divider::after {
+            right: 0;
+        }
+        
+        .or-divider span {
+            background: var(--primary);
+            padding: 0 15px;
+            position: relative;
+            z-index: 1;
+            color: var(--accent);
+        }
+        
+        .url-upload {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .url-input {
+            flex: 1;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(184, 77, 255, 0.3);
+            background: rgba(10, 8, 30, 0.6);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .url-input:focus {
+            outline: none;
+            border-color: var(--pink);
+            box-shadow: 0 0 10px rgba(255, 62, 157, 0.5);
+        }
+        
+        .url-submit {
+            padding: 15px 25px;
+            background: linear-gradient(45deg, var(--purple), var(--secondary));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .url-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(184, 77, 255, 0.4);
+        }
+        
+        .frame-selector {
+            margin-top: 30px;
+        }
+        
+        .frame-selector h4 {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        .frames {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .frame-option {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .frame-option.active {
+            border-color: var(--pink);
+            box-shadow: 0 0 15px rgba(255, 62, 157, 0.7);
+        }
+        
+        .frame-option:hover {
+            transform: translateY(-5px);
+        }
+        
+        .frame-1 {
+            background: linear-gradient(45deg, #ff3e9d, #b84dff);
+        }
+        
+        .frame-2 {
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+        }
+        
+        .frame-3 {
+            background: linear-gradient(45deg, #ffd700, #ff8c00);
+        }
+        
+        .frame-4 {
+            background: linear-gradient(45deg, #00c9ff, #92fe9d);
+        }
+        
+        .frame-option i {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .portal-footer {
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .portal-footer p {
+            color: #b19cd9;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .save-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, var(--accent), #ff8c00);
+            border: none;
+            border-radius: 50px;
+            color: #0a0c2b;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        .save-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.6);
+        }
+        
+        .save-btn i {
+            margin-right: 10px;
+        }
+        
+        /* Cosmic particles for background */
+        .cosmic-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .portal-content {
+                flex-direction: column;
+            }
+            
+            .image-preview {
+                height: 400px;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cosmic-portal">
+        <!-- Cosmic particles background -->
+        <div class="cosmic-particles" id="particles"></div>
+        
+        <div class="portal-container">
+            <div class="section-title">
+                <h2>Elona's Cosmic Portal</h2>
+                <p>Upload an image to be displayed in our cosmic gallery of brilliance</p>
+            </div>
+            
+            <div class="portal-content">
+                <div class="image-preview">
+                    <div class="preview-overlay" id="previewOverlay">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Cosmic Image Preview</h3>
+                        <p>Your image will appear here in a stunning cosmic frame</p>
+                    </div>
+                    <img id="previewImage" class="preview-image" alt="Preview">
+                </div>
+                
+                <div class="upload-section">
+                    <div class="upload-card">
+                        <div class="upload-header">
+                            <i class="fas fa-stars"></i>
+                            <h3>Upload Image</h3>
+                        </div>
+                        
+                        <div class="upload-options">
+                            <button class="upload-btn" id="uploadButton">
+                                <i class="fas fa-upload"></i> Choose from Device
+                            </button>
+                            <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                            
+                            <div class="or-divider">
+                                <span>OR</span>
+                            </div>
+                            
+                            <div class="url-upload">
+                                <input type="text" class="url-input" id="urlInput" placeholder="Enter image URL">
+                                <button class="url-submit" id="urlSubmit">Load</button>
+                            </div>
+                        </div>
+                        
+                        <div class="frame-selector">
+                            <h4>Select Cosmic Frame</h4>
+                            <div class="frames">
+                                <div class="frame-option active" data-frame="1">
+                                    <i class="fas fa-circle"></i>
+                                </div>
+                                <div class="frame-option" data-frame="2">
+                                    <i class="fas fa-square"></i>
+                                </div>
+                                <div class="frame-option" data-frame="3">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="frame-option" data-frame="4">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="portal-footer">
+                        <p>Once uploaded, your image will be part of Elona's cosmic legacy</p>
+                        <button class="save-btn" id="saveButton">
+                            <i class="fas fa-save"></i> Save to Cosmic Gallery
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate cosmic particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random properties
+                const size = Math.random() * 5 + 1;
+                const posX = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = 15 + Math.random() * 20;
+                const color = `rgba(${Math.floor(Math.random() * 255)}, ${Math.floor(Math.random() * 255)}, ${Math.floor(Math.random() * 255)}, ${Math.random() * 0.5 + 0.2})`;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.background = color;
+                particle.style.boxShadow = `0 0 10px ${color}`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Setup image upload functionality
+        function setupUpload() {
+            const fileInput = document.getElementById('fileInput');
+            const uploadButton = document.getElementById('uploadButton');
+            const urlInput = document.getElementById('urlInput');
+            const urlSubmit = document.getElementById('urlSubmit');
+            const previewImage = document.getElementById('previewImage');
+            const previewOverlay = document.getElementById('previewOverlay');
+            const frameOptions = document.querySelectorAll('.frame-option');
+            const saveButton = document.getElementById('saveButton');
+            
+            // Open file dialog when upload button is clicked
+            uploadButton.addEventListener('click', () => {
+                fileInput.click();
+            });
+            
+            // Handle file selection
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(event) {
+                        previewImage.src = event.target.result;
+                        previewImage.style.display = 'block';
+                        previewOverlay.classList.add('hidden');
+                    }
+                    
+                    reader.readAsDataURL(e.target.files[0]);
+                }
+            });
+            
+            // Handle URL submission
+            urlSubmit.addEventListener('click', () => {
+                const imageUrl = urlInput.value.trim();
+                
+                if (imageUrl) {
+                    previewImage.src = imageUrl;
+                    previewImage.style.display = 'block';
+                    previewOverlay.classList.add('hidden');
+                }
+            });
+            
+            // Allow pressing Enter in URL input
+            urlInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    urlSubmit.click();
+                }
+            });
+            
+            // Frame selection
+            frameOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    frameOptions.forEach(opt => opt.classList.remove('active'));
+                    option.classList.add('active');
+                    
+                    // Add visual feedback
+                    option.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        option.style.transform = '';
+                    }, 300);
+                });
+            });
+            
+            // Save button animation
+            saveButton.addEventListener('click', () => {
+                if (previewImage.style.display === 'block') {
+                    // Add animation and feedback
+                    saveButton.innerHTML = '<i class="fas fa-check"></i> Image Saved!';
+                    saveButton.style.background = 'linear-gradient(45deg, #00c853, #64dd17)';
+                    
+                    setTimeout(() => {
+                        saveButton.innerHTML = '<i class="fas fa-save"></i> Save to Cosmic Gallery';
+                        saveButton.style.background = 'linear-gradient(45deg, var(--accent), #ff8c00)';
+                        
+                        // Show success message
+                        alert("Elona's image has been saved to the cosmic gallery! ✨");
+                    }, 2000);
+                } else {
+                    alert("Please upload an image first!");
+                }
+            });
+        }
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            setupUpload();
+        });
+    </script>
+</body>
+</html>

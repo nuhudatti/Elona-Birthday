@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Basic SEO -->
+<title>Happy Birthday, Elona 🎂✨ | The #ElonaEffect</title>
+<meta name="description" content="Celebrating Elona – a visionary before her time. May her light continue to shine brighter and inspire the world. #ElonaEffect">
+<meta name="keywords" content="Elona, ElonaEffect, Birthday Wishes, Visionary, Inspiration, Future Leader, Global Rival, Elon Musk, Celebration">
+<meta name="author" content="Nuhu Muhammad Datti">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:title" content="Happy Birthday, Elona 🎂✨ | The #ElonaEffect">
+<meta property="og:description" content="Heart-touching birthday celebration for Elona, a true visionary inspiring the world.">
+<meta property="og:image" content="https://yourdomain.com/elona-preview.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yourdomain.com/elona-birthday">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Happy Birthday, Elona 🎂✨ | The #ElonaEffect">
+<meta name="twitter:description" content="A visionary before her time. Wishing Elona joy, love, and endless possibilities.">
+<meta name="twitter:image" content="https://yourdomain.com/elona-preview.jpg">
+
+<!-- WhatsApp & General Preview -->
+<meta property="og:site_name" content="The Elona Effect">
+<meta property="og:locale" content="en_US">
+
+    <!-- <title>Cosmic Birthday | Elona - The Visionary</title> -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&family=Playfair+Display:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #0a0c2b;
+            --secondary: #6a11cb;
+            --accent: #ffd700;
+            --pink: #ff3e9d;
+            --purple: #b84dff;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, #0c1e2e 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        
+        .cosmic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .holographic-card {
+            background: rgba(10, 12, 43, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(106, 17, 203, 0.3);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .holographic-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            transform: rotate(30deg);
+            opacity: 0.3;
+            transition: opacity 0.5s ease;
+        }
+        
+        .holographic-card:hover {
+            box-shadow: 0 0 50px rgba(255, 62, 157, 0.5);
+            transform: translateY(-10px);
+        }
+        
+        .holographic-card:hover::before {
+            opacity: 0.6;
+        }
+        
+        .gold-border {
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            position: relative;
+        }
+        
+        .gold-border::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border: 1px solid var(--accent);
+            border-radius: 24px;
+            opacity: 0.5;
+            z-index: -1;
+        }
+        
+        .pulse {
+            animation: pulse 3s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 62, 157, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 62, 157, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 62, 157, 0); }
+        }
+        
+        .floating {
+            animation: floating 8s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .dna-strand {
+            position: relative;
+            height: 600px;
+            width: 100%;
+            margin: 50px 0;
+        }
+        
+        .dna-node {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transform: translate(-50%, -50%);
+            transition: all 0.5s ease;
+            background: radial-gradient(circle, var(--pink), #b84dff);
+            box-shadow: 0 0 20px var(--pink);
+        }
+        
+        .dna-node:hover {
+            transform: translate(-50%, -50%) scale(1.2);
+            z-index: 10;
+        }
+        
+        .floating-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 5px 25px rgba(255, 62, 157, 0.5);
+            z-index: 100;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .floating-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 50px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--pink), var(--purple));
+            border-radius: 2px;
+        }
+        
+        .message-bubble {
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            max-width: 600px;
+        }
+        
+        .message-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .birthday-number {
+            font-size: 15rem;
+            font-weight: 900;
+            background: linear-gradient(to bottom, var(--pink), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .dna-strand {
+                height: 400px;
+            }
+            
+            .birthday-number {
+                font-size: 8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cosmic Background -->
+    <div id="cosmic-bg" class="cosmic-bg"></div>
+    
+    <!-- Floating Action Button -->
+    <div class="floating-btn pulse">
+        <i class="fas fa-gift"></i>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center relative overflow-hidden pt-20 pb-32 px-4">
+        <div class="container mx-auto relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="text-center lg:text-left">
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-400">Elona</span>
+                    </h1>
+                    <h2 class="text-2xl md:text-3xl font-semibold text-purple-300 mb-8">
+                        The Visionary Before Her Time
+                    </h2>
+                    
+                    <div class="flex items-center justify-center lg:justify-start mb-10">
+                        <div class="birthday-number mr-4">24</div>
+                        <div class="text-left">
+                            <div class="text-2xl font-bold text-pink-400">Cosmic Revolutions</div>
+                            <div class="text-xl">Around the Sun</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-12">
+                        <div class="inline-block bg-gradient-to-r from-pink-600 to-purple-500 p-1 rounded-full">
+                            <div class="bg-gray-900 px-8 py-4 rounded-full">
+                                <p class="text-xl md:text-2xl font-bold">August 16, 2025</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-xl mb-10 max-w-2xl mx-auto lg:mx-0">
+                        Today we celebrate the birth of a force of nature - a visionary who crafts galaxies beyond our imagination.
+                    </p>
+                </div>
+                
+                <div class="flex justify-center">
+                    <div class="holographic-card gold-border w-full max-w-xl h-96 flex items-center justify-center">
+                        <div class="text-center relative z-10">
+                            <div class="floating inline-block mb-8">
+  <div class="bg-gray-900 rounded-full p-2 inline-block">
+    <div class="w-48 h-48 rounded-full border-4 border-pink-500 overflow-hidden">
+      <img src="./CAKE.jpg" alt="Elona" class="w-full h-full object-cover">
+    </div>
+  </div>
+</div>
+
+                          <div class="floating">
+<div class="p-4 rounded-xl inline-block shadow-lg bg-gradient-to-br from-pink-500 via-purple-500 to-indigo-600">
+    <!-- Image Frame -->
+    <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-pink-600 flex items-center justify-center mx-auto">
+      <img src="./elona.jpg" alt="Elona" class="w-full h-full object-cover">
+    </div>
+    <p class="mt-3 text-gray-900 font-bold text-center">To the Stars, Elona!</p>
+  </div>
+</div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cosmic Journey -->
+    <section id="journey" class="py-20 px-4 relative">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-20 section-title">Cosmic Journey</h2>
+            
+            <div class="dna-strand" id="dna-container">
+                <!-- DNA nodes will be positioned by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Elona's Vision -->
+    <section id="vision" class="py-20 px-4 relative">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-20 section-title">Elona's Universe</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <div class="holographic-card p-8">
+                    <h3 class="text-3xl font-bold mb-6 text-pink-400">The Rise of Elona</h3>
+                    <div class="message-bubble">
+                        <p class="text-lg">
+                            "Somewhere within the NITDA/NCAIR innovation hub, I encountered someone who redefined my understanding of brilliance — a mind far ahead of her time. She didn't just speak solutions; she moved like a revolution."
+                        </p>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="text-xl font-bold mb-4 text-purple-300">Galactic Achievements</h4>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-star text-yellow-400 mr-3 mt-1"></i>
+                                <span>Redefined innovation at NITDA/NCAIR hub</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-star text-yellow-400 mr-3 mt-1"></i>
+                                <span>Prototyping answers to tomorrow's problems</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-star text-yellow-400 mr-3 mt-1"></i>
+                                <span>Crafting galaxies beyond today's tech giants</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-star text-yellow-400 mr-3 mt-1"></i>
+                                <span>Quietly echoing a vision so vast it makes today's giants look like stepping stones</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-center">
+  <div class="holographic-card gold-border p-4 w-full h-full flex items-center justify-center rounded-2xl overflow-hidden shadow-xl">
+    <img src="./eloan res.jpg" alt="Elona" class="w-full h-full object-cover rounded-2xl">
+  </div>
+</div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Personal Tribute -->
+    <section id="tribute" class="py-20 px-4 relative">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-20 section-title">From Datti</h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="holographic-card p-8 relative">
+                    <div class="absolute top-6 left-6 w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-blue-300 flex items-center justify-center">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                    
+                    <div class="pl-20">
+                        <h3 class="text-2xl font-bold mb-4 text-blue-400">Walking Beside Legends</h3>
+                        <div class="space-y-6">
+                            <p class="text-lg">
+                                "While I dream of building a continent-wide academic evolution, you had already begun prototyping answers to problems I hadn't even framed yet."
+                            </p>
+                            
+                            
+                            <p class="text-lg">
+                                "Today, on your special day, I celebrate not just your birth but the birth of a vision that will shape our future. You are the embodiment of what humanity can achieve when brilliance meets purpose."
+                            </p>
+                        </div>
+                        
+                        <div class="mt-8 flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-800 flex items-center justify-center mr-4">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold">To the stars and beyond, Elona!</div>
+                                <div class="text-purple-300">- Datti</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Birthday Wish -->
+    <section class="py-20 px-4 relative bg-gradient-to-br from-purple-900 to-pink-800">
+        <div class="container mx-auto">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-10 section-title">Cosmic Birthday Wishes</h2>
+                
+                <div class="holographic-card p-12 mb-12">
+                    <div class="text-6xl text-yellow-400 mb-6">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-6 text-pink-400">To the Future's Vanguard</h3>
+                    <p class="text-xl mb-8">
+                        May your 24th year be filled with breakthroughs that shake the foundations of what we believe is possible. May your vision continue to expand beyond the horizons we can see today.
+                    </p>
+                    
+                    <div class="bg-gradient-to-r from-pink-500 to-purple-500 p-1 rounded-full inline-block">
+                        <div class="bg-gray-900 px-8 py-4 rounded-full">
+                            <p class="text-xl font-bold">Powered by Vision • Fueled by Purpose</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="holographic-card p-6 text-center floating">
+                        <div class="text-4xl text-pink-500 mb-3">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <p class="font-bold">Brilliance</p>
+                    </div>
+                    <div class="holographic-card p-6 text-center floating floating-delay-1">
+                        <div class="text-4xl text-purple-400 mb-3">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <p class="font-bold">Growth</p>
+                    </div>
+                    <div class="holographic-card p-6 text-center floating floating-delay-2">
+                        <div class="text-4xl text-yellow-400 mb-3">
+                            <i class="fas fa-dragon"></i>
+                        </div>
+                        <p class="font-bold">Courage</p>
+                    </div>
+                    <div class="holographic-card p-6 text-center floating floating-delay-3">
+                        <div class="text-4xl text-blue-400 mb-3">
+                            <i class="fas fa-infinity"></i>
+                        </div>
+                        <p class="font-bold">Legacy</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center mt-10">
+  <div class="relative inline-block text-center">
+    <!-- Main Frame with Video -->
+    <div class="holographic-card gold-border w-72 h-73 rounded-2xl overflow-hidden shadow-xl mx-auto">
+      <video autoplay muted loop playsinline class="w-full h-full object-cover">
+        <source src="./elona vid.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <!-- Gear touching the frame -->
+    <div class="absolute -bottom-4 -right-4 bg-white p-3 rounded-full shadow-lg">
+      <i class="fas fa-cog text-2xl text-pink-600 animate-spin-slow"></i>
+    </div>
+
+    <!-- Heart-touching Birthday Message -->
+    <div class="mt-8 px-4">
+      <h3 class="text-2xl font-bold text-pink-300">Happy Birthday, Elona 🎂✨</h3>
+      <p class="text-gray-200 mt-2 text-lg italic">
+        May this new year of your life shine brighter than ever.  
+        Just like this frame, your presence brings color and life.  
+        Wishing you endless happiness, love, and unforgettable moments 💖
+      </p>
+    </div>
+  </div>
+</div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 px-4 relative border-t border-purple-900">
+        <div class="container mx-auto text-center">
+            <div class="text-4xl text-pink-500 mb-6">
+                <i class="fas fa-meteor"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Elona - The Female Elon Musk Rival</h3>
+            <p class="text-lg max-w-2xl mx-auto mb-8">
+                Amid the crowd at NITDA, one stood out — a visionary named sunBea. With clarity beyond her years and execution sharper than code, she is a force of nature.
+            </p>
+            
+            <div class="flex justify-center space-x-4 mb-10">
+                <a href="#" class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-600 to-purple-500 flex items-center justify-center text-xl">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-600 to-purple-500 flex items-center justify-center text-xl">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-600 to-purple-500 flex items-center justify-center text-xl">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+            
+            <div class="text-purple-400">
+                <p>This cosmic birthday tribute was crafted with admiration for the visionary who inspires us all</p>
+                <p class="mt-2">© 2025 - A Datti Creation</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Three.js cosmic background
+        function initCosmicBackground() {
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            document.getElementById('cosmic-bg').appendChild(renderer.domElement);
+            
+            // Create stars
+            const starsGeometry = new THREE.BufferGeometry();
+            const starsMaterial = new THREE.PointsMaterial({
+                color: 0xffffff,
+                size: 0.7,
+                transparent: true
+            });
+            
+            const starsVertices = [];
+            for (let i = 0; i < 10000; i++) {
+                const x = (Math.random() - 0.5) * 2000;
+                const y = (Math.random() - 0.5) * 2000;
+                const z = (Math.random() - 0.5) * 2000;
+                starsVertices.push(x, y, z);
+            }
+            
+            starsGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starsVertices, 3));
+            const stars = new THREE.Points(starsGeometry, starsMaterial);
+            scene.add(stars);
+            
+            // Create nebula
+            const nebulaGeometry = new THREE.SphereGeometry(120, 32, 32);
+            const nebulaMaterial = new THREE.MeshBasicMaterial({
+                color: 0xb84dff,
+                transparent: true,
+                opacity: 0.05
+            });
+            const nebula = new THREE.Mesh(nebulaGeometry, nebulaMaterial);
+            scene.add(nebula);
+            
+            // Create pink nebula
+            const pinkNebulaGeometry = new THREE.SphereGeometry(80, 32, 32);
+            const pinkNebulaMaterial = new THREE.MeshBasicMaterial({
+                color: 0xff3e9d,
+                transparent: true,
+                opacity: 0.04
+            });
+            const pinkNebula = new THREE.Mesh(pinkNebulaGeometry, pinkNebulaMaterial);
+            pinkNebula.position.x = 100;
+            pinkNebula.position.y = 50;
+            scene.add(pinkNebula);
+            
+            // Position camera
+            camera.position.z = 500;
+            
+            // Animation
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                stars.rotation.x += 0.0001;
+                stars.rotation.y += 0.0002;
+                
+                nebula.rotation.x += 0.0003;
+                nebula.rotation.y += 0.0001;
+                
+                pinkNebula.rotation.x += 0.0002;
+                pinkNebula.rotation.y += 0.0004;
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+        
+        // Create DNA timeline
+        function createDNA() {
+            const container = document.getElementById('dna-container');
+            const nodes = [
+                {year: "2001", title: "A Star is Born", desc: "Fatima Muhammad Alkhali enters the world", top: 10, left: 50, icon: "fas fa-star"},
+                {year: "2010", title: "Early Brilliance", desc: "Solving complex problems before her time", top: 20, left: 30, icon: "fas fa-brain"},
+                {year: "2018", title: "Tech Prodigy", desc: "Mastering technologies beyond her years", top: 30, left: 70, icon: "fas fa-laptop-code"},
+                {year: "2025", title: "NITDA Emergence", desc: "Redefining innovation at the hub", top: 40, left: 40, icon: "fas fa-atom"},
+                {year: "2025", title: "Visionary Recognition", desc: "Named 'Elona' - Elon's rival", top: 50, left: 60, icon: "fas fa-crown"},
+                {year: "2025", title: "Galactic Prototyping", desc: "Creating solutions for tomorrow's problems", top: 60, left: 50, icon: "fas fa-rocket"},
+                {year: "2025", title: "Cosmic Leadership", desc: "Guiding the future of technology", top: 70, left: 30, icon: "fas fa-compass"},
+                {year: "Now", title: "24 Revolutions", desc: "Celebrating a cosmic journey", top: 80, left: 70, icon: "fas fa-birthday-cake"},
+                {year: "Future", title: "Beyond Horizons", desc: "Crafting galaxies of innovation", top: 90, left: 50, icon: "fas fa-infinity"}
+            ];
+            
+            // Create DNA curve
+            const curve = document.createElement('div');
+            curve.style.position = 'absolute';
+            curve.style.top = '0';
+            curve.style.left = '50%';
+            curve.style.width = '4px';
+            curve.style.height = '100%';
+            curve.style.background = 'linear-gradient(to bottom, #ff3e9d, #b84dff)';
+            curve.style.transform = 'translateX(-50%)';
+            container.appendChild(curve);
+            
+            // Create nodes
+            nodes.forEach(node => {
+                const nodeEl = document.createElement('div');
+                nodeEl.className = 'dna-node floating';
+                nodeEl.style.top = `${node.top}%`;
+                nodeEl.style.left = `${node.left}%`;
+                nodeEl.innerHTML = `<i class="${node.icon}"></i>`;
+                
+                const tooltip = document.createElement('div');
+                tooltip.className = 'absolute bottom-full left-1/2 transform -translate-x-1/2 mb-3 w-64 bg-gray-900 p-4 rounded-lg shadow-xl opacity-0 invisible transition-all';
+                tooltip.style.zIndex = '20';
+                tooltip.innerHTML = `
+                    <div class="text-sm text-pink-400">${node.year}</div>
+                    <div class="font-bold text-lg">${node.title}</div>
+                    <div class="mt-2 text-purple-300">${node.desc}</div>
+                `;
+                
+                nodeEl.appendChild(tooltip);
+                nodeEl.addEventListener('mouseenter', () => {
+                    tooltip.style.opacity = '1';
+                    tooltip.style.visibility = 'visible';
+                });
+                nodeEl.addEventListener('mouseleave', () => {
+                    tooltip.style.opacity = '0';
+                    tooltip.style.visibility = 'hidden';
+                });
+                
+                container.appendChild(nodeEl);
+            });
+        }
+        
+        // Initialize GSAP animations
+        function initAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Animate sections on scroll
+            gsap.utils.toArray('.holographic-card').forEach(card => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 80%'
+                    },
+                    opacity: 0,
+                    y: 50,
+                    duration: 1
+                });
+            });
+            
+            // Animate DNA nodes
+            gsap.utils.toArray('.dna-node').forEach((node, i) => {
+                gsap.from(node, {
+                    scrollTrigger: {
+                        trigger: node,
+                        start: 'top 90%'
+                    },
+                    opacity: 0,
+                    scale: 0,
+                    duration: 0.8,
+                    delay: i * 0.1
+                });
+            });
+            
+            // Floating animation for elements
+            gsap.utils.toArray('.floating').forEach((el, i) => {
+                gsap.to(el, {
+                    y: 20,
+                    duration: 2 + i * 0.3,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: "sine.inOut"
+                });
+            });
+        }
+        
+        // Initialize everything when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            initCosmicBackground();
+            createDNA();
+            initAnimations();
+            
+            // Confetti effect on button click
+            document.querySelector('.floating-btn').addEventListener('click', () => {
+                const colors = ['#ff3e9d', '#b84dff', '#ffd700', '#6a11cb'];
+                
+                for (let i = 0; i < 150; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.position = 'fixed';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = '50%';
+                    confetti.style.left = `${Math.random() * 100}vw`;
+                    confetti.style.top = '0';
+                    confetti.style.zIndex = '9999';
+                    document.body.appendChild(confetti);
+                    
+                    // Animate confetti
+                    gsap.to(confetti, {
+                        y: window.innerHeight,
+                        x: Math.random() * 500 - 250,
+                        rotation: Math.random() * 360,
+                        duration: 2 + Math.random() * 3,
+                        opacity: 0,
+                        ease: "power1.out",
+                        onComplete: () => {
+                            confetti.remove();
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
